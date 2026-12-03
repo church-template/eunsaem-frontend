@@ -1,6 +1,6 @@
 {
   "name": "church-frontend",
-  "version": "0.1.111",
+  "version": "0.1.112",
   "private": true,
   "engines": {
     "node": "26.x"
