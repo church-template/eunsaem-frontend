@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { CHURCH_DOMAIN } from "./src/constants/church";
 import { mediaRemotePatterns } from "./src/lib/mediaRemotePattern";
 
 // 백엔드 미디어(<API 베이스>/api/media/**)만 next/image 최적화 허용. 패턴은 env에서 파생 —
@@ -11,6 +12,18 @@ const nextConfig: NextConfig = {
     remotePatterns: mediaRemotePatterns(apiBase),
     // 미디어는 id 단위 불변(수정 API 없음, 교체=새 업로드·새 id) → 31일 캐시 안전.
     minimumCacheTTL: 2678400,
+  },
+  // apex(www 없는 주소)는 정본 호스트(www)로 넘긴다 — 예전엔 Vercel이 해 주던 일.
+  // 백엔드 CORS가 www 오리진 하나만 허용하므로 apex로 열린 화면에서는 로그인이 막힌다.
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: CHURCH_DOMAIN.replace(/^www\./, "") }],
+        destination: `https://${CHURCH_DOMAIN}/:path*`,
+        permanent: true,
+      },
+    ];
   },
 };
 

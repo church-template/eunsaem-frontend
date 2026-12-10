@@ -11,7 +11,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
 ![pnpm](https://img.shields.io/badge/pnpm-F69220?logo=pnpm&logoColor=white)
-![Vercel](https://img.shields.io/badge/Vercel-000000?logo=vercel&logoColor=white)
+![Cloudflare Workers](https://img.shields.io/badge/Cloudflare_Workers-F38020?logo=cloudflare&logoColor=white)
 
 </div>
 
@@ -66,7 +66,7 @@
 | UI 동작 | Radix UI(Dialog·Dropdown·Popover·Select·Tabs), sonner(토스트) |
 | 콘텐츠 | marked, isomorphic-dompurify |
 | 테스트 | Vitest, Testing Library, jsdom |
-| 배포 | Vercel (Node 26), GitHub Actions |
+| 배포 | Cloudflare Workers (OpenNext, 빌드 Node 26), GitHub Actions |
 
 ## 시작하기
 
@@ -104,7 +104,7 @@ src/
 
 ## 배포
 
-`deploy` 브랜치로 PR을 열면 자동으로 squash 머지되고, 그 push가 GitHub Actions에서 `vercel build` → `vercel deploy --prebuilt --prod`를 실행해 Vercel 프로덕션에 배포합니다. 런타임과 빌드 환경 모두 Node 26으로 고정했습니다. 버전·CHANGELOG와 아래 버전 표기는 워크플로우가 관리합니다.
+`deploy` 브랜치로 PR을 열면 자동으로 squash 머지되고, 그 push가 GitHub Actions에서 `opennextjs-cloudflare build` → `opennextjs-cloudflare deploy`를 실행해 Cloudflare Workers에 배포합니다. Worker 이름·도메인·캐시 저장소(R2·D1)는 `wrangler.jsonc`에 있고, 빌드 환경은 Node 26으로 고정했습니다. 버전·CHANGELOG와 아래 버전 표기는 워크플로우가 관리합니다.
 
 ## 개발 규약 (요약)
 
